@@ -136,14 +136,27 @@ Además:
 6. Toca **Activar permiso de accesibilidad** y activa "Repetido" en la lista. La descripción de la pantalla ahora dice que solo funciona en WhatsApp.
 7. Vuelve, escribe el mensaje y pulsa **Iniciar secuencia**.
 
-Si ya tienes la versión 1.0, instala encima: la firma es la misma y se actualiza sin borrar datos.
+**Si tienes instalada una versión anterior a esto (firmada con la clave vieja), desinstálala primero.** Android no instala un APK firmado con otra clave encima de una app existente. Al desinstalar pierdes el mensaje guardado y el permiso de accesibilidad: hay que volver a activarlo.
 
 El APK está firmado con una clave propia (`android/keystore.jks`). Es para uso personal, no para Google Play.
 
 La clave **no está en el repositorio** (`android/keystore.jks` está en `.gitignore`). Si compilas en un equipo nuevo, `build.sh` crea una clave distinta. Esa clave nueva firma con otra identidad: Android no la acepta como actualización y hay que desinstalar la app antes de instalar el APK nuevo.
 
+### Clave de firma nueva (14 de diciembre de 2026)
+La clave anterior estuvo en un repositorio público, así que se puede considerar filtrada. La tiré y creé otra. Los dos APK publicados están firmados con la clave nueva:
+
+```
+DN: CN=Repetido, O=Personal, C=MX
+SHA-256: bc4231bb9fe55a4a280ff2fcd6c901d105004e48019c57b75b174f4e852a0c39
+```
+
+Consecuencias:
+- Los APK nuevos **no se instalan encima** de la app firmada con la clave vieja. Primero desinstala.
+- La clave nueva no está en el repositorio ni en ningún sitio público. Vive en `android/keystore.jks` de este equipo.
+- Guarda una copia de `android/keystore.jks` en un lugar privado. Si la pierdes, no podrás publicar actualizaciones que se instalen encima; solo reinstalar la app desde cero.
+
 ### Respaldo y cómo volver atrás
-Hay dos APK publicados, firmados con la misma clave:
+Hay dos APK publicados, firmados con la misma clave nueva:
 
 | Archivo | Qué es | versionCode |
 | --- | --- | --- |
@@ -157,18 +170,18 @@ Los dos enlaces:
 Huellas SHA-256 de los archivos publicados (comprueba que la descarga es la misma):
 
 ```
-c8f4fe77197fb492c3255607c487db086f66bfab356fa63a9bd8039418cae8f6  Repetido.apk       (21109 bytes)
-91af397cac3c80f3b4f733cd40bb1189e26435c8076b7f81d59ce24e5f09372a  Repetido-1.0.apk   (21109 bytes)
+a36fc01e1ea2d0c3aaa9fa31acb017d66399eedba2bc03dae28ace19172c94fc  Repetido.apk       (21109 bytes)
+f489f7b06486a0c15dc3daecd3ea99840769394cd40d5c0ae2c885711f49515a  Repetido-1.0.apk   (21109 bytes)
 ```
 
 En el teléfono puedes ver la huella con cualquier app de checksum; en Linux: `sha256sum Repetido.apk`.
 
-**Si la 1.1 no envía**, instala `Repetido-1.0.apk` encima. No hace falta desinstalar ni pierdes nada: la firma es la misma y el versionCode es mayor (3), así que Android lo acepta como actualización.
+**Si la 1.1 no envía**, instala `Repetido-1.0.apk` encima. No hace falta desinstalar ni pierdes nada: usa la misma clave nueva y el versionCode es mayor (3), así que Android lo acepta como actualización.
 
 ```
 1. Descarga Repetido-1.0.apk en el teléfono.
 2. Toca el archivo y elige Instalar.
-3. Abre Repetido. El permiso de accesibilidad sigue activo: no lo vuelvas a activar.
+3. Abre Repetido. Si acabas de instalar desde cero, activa la accesibilidad otra vez.
 4. Prueba 3 mensajes.
 ```
 
@@ -244,8 +257,10 @@ El APK está firmado con esta clave (no cambia entre versiones):
 
 ```
 DN: CN=Repetido, O=Personal, C=MX
-SHA-256: 10d7ec74098eac215ad4e004f52aa8e52e6ea2002930ab28582f66116abae04e
+SHA-256: bc4231bb9fe55a4a280ff2fcd6c901d105004e48019c57b75b174f4e852a0c39
 ```
+
+La clave que se usó antes del 14 de diciembre de 2026 (`10d7ec74…`) está retirada. Si un APK trae esa huella, es antiguo o no es de esta compilación.
 
 Compruébalo con:
 
