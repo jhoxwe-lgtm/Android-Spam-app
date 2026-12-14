@@ -1,0 +1,9 @@
+# Compilación de la app Android (se regenera con android/build.sh)
+android/build/
+
+# Firmas intermedias que genera apksigner
+*.idsig
+
+# Sistema y dependencias
+.DS_Store
+node_modules/

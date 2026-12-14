@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Repetido</string>
+    <string name="service_name">Repetido · envío automático en WhatsApp</string>
+    <string name="accessibility_description">Solo funciona dentro de WhatsApp: escribe el mensaje y pulsa Enviar por ti en cada ronda que tú inicias. No lee ni toca otras apps.</string>
+</resources>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B141A"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#E9EDEF"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Envía el mismo mensaje en rondas, sin tocar Enviar."
+            android:textColor="#8696A0"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Mensaje"
+            android:textColor="#8696A0"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/msg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#16242C"
+            android:hint="Hola"
+            android:inputType="textMultiLine"
+            android:maxLength="1000"
+            android:minLines="2"
+            android:padding="14dp"
+            android:textColor="#E9EDEF"
+            android:textColorHint="#5C6E78" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Número de WhatsApp (opcional, con país)"
+            android:textColor="#8696A0"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/phone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#16242C"
+            android:hint="5215512345678"
+            android:inputType="phone"
+            android:padding="14dp"
+            android:textColor="#E9EDEF"
+            android:textColorHint="#5C6E78" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Sin número, abre el chat a mano antes de iniciar."
+            android:textColor="#5C6E78"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Veces"
+                    android:textColor="#8696A0"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/times"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#16242C"
+                    android:inputType="number"
+                    android:padding="14dp"
+                    android:text="3"
+                    android:textColor="#E9EDEF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cada (segundos)"
+                    android:textColor="#8696A0"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/every"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="#16242C"
+                    android:inputType="numberDecimal"
+                    android:padding="14dp"
+                    android:text="5"
+                    android:textColor="#E9EDEF" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/start"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:backgroundTint="#25D366"
+            android:padding="14dp"
+            android:text="Iniciar secuencia"
+            android:textColor="#04251A"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/stop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#1B2A33"
+            android:text="Detener"
+            android:textColor="#E9EDEF" />
+
+        <Button
+            android:id="@+id/accessibility"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="#1B2A33"
+            android:text="Activar permiso de accesibilidad"
+            android:textColor="#7FF0A8" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="#16242C"
+            android:padding="14dp"
+            android:text="Servicio inactivo."
+            android:textColor="#E9EDEF"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Solo para tus propios chats. WhatsApp puede limitar o cerrar cuentas que envían mensajes en masa."
+            android:textColor="#5C6E78"
+            android:textSize="11sp" />
+    </LinearLayout>
+</ScrollView>
