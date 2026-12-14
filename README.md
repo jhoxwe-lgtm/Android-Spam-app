@@ -3,6 +3,8 @@
 Envía el mismo mensaje de WhatsApp varias veces, con un intervalo de tiempo.
 Escribes "Hola", eliges 3 veces cada 5 segundos, y la app manda "Hola" tres veces.
 
+Repositorio: https://github.com/jhoxwe-lgtm/Android-Spam-app
+
 El proyecto tiene **dos versiones** de la misma idea:
 
 | Versión | Automatiza el toque "Enviar" | Necesita instalar | Enlace |
@@ -36,8 +38,8 @@ El proyecto tiene **dos versiones** de la misma idea:
 Clonar y compilar:
 
 ```bash
-git clone <URL-del-repositorio>
-cd <repositorio>/android
+git clone https://github.com/jhoxwe-lgtm/Android-Spam-app.git
+cd Android-Spam-app/android
 export JAVA_HOME=/ruta/al/jdk17
 export ANDROID_SDK_ROOT=/ruta/al/android-sdk
 ./build.sh
