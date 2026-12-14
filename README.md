@@ -216,6 +216,26 @@ VARIANT=respaldo ./build.sh        # Repetido-1.0.apk (respaldo, solo a mano)
 
 La contraseña de la clave no está en el código. `build.sh` la lee de `android/.keystore-pass`, un archivo local que git ignora, o de la variable `KSPASS`. Si falta ese archivo y el keystore existe, el script se detiene con un aviso. Si no hay keystore, crea uno con una contraseña aleatoria y la guarda en `android/.keystore-pass`.
 
+### Cómo correr las pruebas
+Las pruebas usan Robolectric: ejecutan la app en la computadora, sin emulador ni teléfono. Necesitan Coursier (`cs`) para bajar JUnit y Robolectric; la primera vez tarda porque descarga `android-all`.
+
+```bash
+cd android
+./test.sh
+```
+
+`test.sh` compila la app con `build.sh`, compila las pruebas de `app/src/test/java`, las corre con JUnit y deja capturas de la pantalla renderizada en `android/screenshots/`:
+
+| Captura | Qué muestra |
+| --- | --- |
+| `01-aviso-accesibilidad.png` | Aviso de accesibilidad del primer inicio |
+| `02-pantalla-principal.png` | Pantalla completa, con el enlace de privacidad |
+| `03-confirmacion.png` | Confirmación con mensaje, destino, veces e intervalo |
+
+Qué comprueban: el aviso sale en el primer inicio, "Ahora no" no guarda consentimiento ni abre Ajustes, "Acepto y abrir Ajustes" sí lo hace, el botón del permiso pide consentimiento antes de abrir Ajustes, la confirmación muestra mensaje/número/veces, y el enlace de privacidad abre la URL pública.
+
+Lo que **no** cubren: el envío real en WhatsApp. Eso necesita un teléfono con el servicio de accesibilidad activo.
+
 ### Archivos
 | Archivo | Para qué sirve |
 | --- | --- |
@@ -225,6 +245,8 @@ La contraseña de la clave no está en el código. `build.sh` la lee de `android
 | `app/src/main/java/com/repetido/autosend/MainActivity.java` | Formulario, validación, abrir WhatsApp, estado |
 | `app/src/main/java/com/repetido/autosend/AutoSendService.java` | Escribe, pulsa Enviar, cuenta rondas, notifica |
 | `build.sh` | Compilación sin Gradle |
+| `test.sh` | Pruebas con Robolectric y capturas, sin Gradle |
+| `app/src/test/java/com/repetido/autosend/MainActivityTest.java` | Pruebas del aviso, consentimiento, confirmación y privacidad |
 
 ---
 
