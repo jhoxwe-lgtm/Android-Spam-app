@@ -6,6 +6,7 @@
     android:fillViewport="true">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
@@ -184,5 +185,16 @@
             android:text="Solo para tus propios chats. WhatsApp puede limitar o cerrar cuentas que envían mensajes en masa."
             android:textColor="#5C6E78"
             android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/privacy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:padding="8dp"
+            android:text="@string/privacy"
+            android:textColor="#7FF0A8"
+            android:textSize="13sp"
+            android:background="?android:attr/selectableItemBackground" />
     </LinearLayout>
 </ScrollView>

@@ -1,6 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Repetido</string>
     <string name="service_name">Repetido · envío automático en WhatsApp</string>
     <string name="accessibility_description">Solo funciona dentro de WhatsApp: escribe el mensaje y pulsa Enviar por ti en cada ronda que tú inicias. No lee ni toca otras apps.</string>
+
+    <string name="acc_title">Permiso de accesibilidad</string>
+    <string name="acc_body">Repetido usa el servicio de accesibilidad de Android para enviar el mensaje por ti.\n\nQué puede hacer con este permiso:\n• Leer la pantalla de WhatsApp: el chat abierto, el campo de texto y el botón Enviar.\n• Escribir tu mensaje en el campo de texto y pulsar Enviar, una vez por ronda.\n\nCuándo lo usa:\nSolo en WhatsApp y WhatsApp Business, y solo después de que pulses Iniciar secuencia.\n\nQué pasa con esos datos:\nNada sale de tu teléfono. La app no tiene permiso de internet, no guarda lo que lee y no lo comparte con nadie.\n\nPuedes quitar el permiso cuando quieras en Ajustes > Accesibilidad.</string>
+    <string name="acc_accept">Acepto y abrir Ajustes</string>
+    <string name="acc_later">Ahora no</string>
+
+    <string name="confirm_title">Confirmar envío</string>
+    <string name="privacy">Política de privacidad</string>
 </resources>
