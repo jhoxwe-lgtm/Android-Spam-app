@@ -27,7 +27,7 @@ El proyecto tiene **dos versiones** de la misma idea:
 ├── android/                 App nativa
 │   ├── app/src/main/...     Código, recursos y manifest
 │   ├── build.sh             Compilación sin Gradle
-│   ├── keystore.jks         Clave de firma (contraseña: repetido)
+│   ├── keystore.jks         Clave de firma (local, no se sube)
 │   ├── Repetido.apk         APK 1.1 compilado
 │   └── Repetido-1.0.apk     APK de respaldo compilado
 ├── worker.js                Sirve `public/` en Sites
