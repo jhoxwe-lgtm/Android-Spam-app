@@ -138,7 +138,9 @@ Además:
 
 Si ya tienes la versión 1.0, instala encima: la firma es la misma y se actualiza sin borrar datos.
 
-El APK está firmado con una clave propia (`android/keystore.jks`, contraseña `repetido`). Es para uso personal, no para Google Play.
+El APK está firmado con una clave propia (`android/keystore.jks`). Es para uso personal, no para Google Play.
+
+La clave **no está en el repositorio** (`android/keystore.jks` está en `.gitignore`). Si compilas en un equipo nuevo, `build.sh` crea una clave distinta. Esa clave nueva firma con otra identidad: Android no la acepta como actualización y hay que desinstalar la app antes de instalar el APK nuevo.
 
 ### Respaldo y cómo volver atrás
 Hay dos APK publicados, firmados con la misma clave:

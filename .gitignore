@@ -1,6 +1,9 @@
 # Compilación de la app Android (se regenera con android/build.sh)
 android/build/
 
+# Clave de firma: nunca en el repositorio
+android/keystore.jks
+
 # Firmas intermedias que genera apksigner
 *.idsig
 
