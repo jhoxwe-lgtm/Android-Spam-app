@@ -208,6 +208,8 @@ VARIANT=respaldo ./build.sh # Repetido-1.0.apk (respaldo)
 5. Añade el dex al APK y lo alinea con `zipalign`.
 6. Firma con `apksigner` (crea el keystore la primera vez).
 
+La contraseña de la clave no está en el código. `build.sh` la lee de `android/.keystore-pass`, un archivo local que git ignora, o de la variable `KSPASS`. Si falta ese archivo y el keystore existe, el script se detiene con un aviso. Si no hay keystore, crea uno con una contraseña aleatoria y la guarda en `android/.keystore-pass`.
+
 ### Archivos
 | Archivo | Para qué sirve |
 | --- | --- |

@@ -14,7 +14,15 @@ BT="$SDK/build-tools/34.0.0"
 ANDROID_JAR="$SDK/platforms/android-34/android.jar"
 OUT="$ROOT/build"
 KS="$ROOT/keystore.jks"
-KSPASS=""  # contraseña fuera del código
+PASSFILE="$ROOT/.keystore-pass"
+
+# La contraseña no vive en el código: se lee de android/.keystore-pass (ignorado por git)
+# o de la variable KSPASS. Si no hay keystore, se crea uno nuevo con clave aleatoria.
+KSPASS="${KSPASS:-$(cat "$PASSFILE" 2>/dev/null || true)}"
+if [ -z "$KSPASS" ] && [ -f "$KS" ]; then
+  echo "Falta la contraseña del keystore: crea $PASSFILE o define KSPASS." >&2
+  exit 1
+fi
 
 export PATH="$JAVA_HOME/bin:$PATH"
 
@@ -94,6 +102,12 @@ echo "== alinear =="
 
 echo "== firmar =="
 if [ ! -f "$KS" ]; then
+  if [ -z "$KSPASS" ]; then
+    KSPASS="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
+    printf '%s' "$KSPASS" > "$PASSFILE"
+    chmod 600 "$PASSFILE"
+    echo "Keystore nuevo. Contraseña guardada en $PASSFILE (no la subas a git)."
+  fi
   "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$KS" -alias repetido \
     -storepass "$KSPASS" -keypass "$KSPASS" \
     -keyalg RSA -keysize 2048 -validity 10000 \
